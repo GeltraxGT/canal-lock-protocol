@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canal Lock Protocol — in-browser simulation</title>
+<style>
+  :root{
+    --bg:#f4f1e8; --ink:#1c2b2a; --muted:#5a6b68; --card:#fffdf6;
+    --line:#c9c2ae; --water:#2e7f9e; --water-deep:#1d5a74;
+    --alpha:#0e7c6b; --beta:#b26a00; --gamma:#6b4fa1; --accent:#14532d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
+  main{max-width:1080px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-size:2rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 6px}
+  .honest{display:inline-block;border:1.5px solid var(--accent);color:var(--accent);
+    border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:bold;margin:6px 0 14px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:8px;cursor:pointer;
+    border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
+  button:hover{background:#efe9d8}
+  button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .scene{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0;border:2px solid var(--ink);
+    border-radius:12px;overflow:hidden;background:linear-gradient(#dceef2 0 55%,#b9d6c9 55% 100%)}
+  .zone{padding:10px;min-height:300px;position:relative}
+  .zone h2{font-size:.95rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+  .zone .level{font-size:.8rem;color:var(--muted)}
+  .chamber{border-left:6px solid #6b5b3e;border-right:6px solid #6b5b3e;background:rgba(255,255,255,.25)}
+  .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--water),var(--water-deep));
+    opacity:.75;transition:height .45s linear}
+  .boats{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+  .boat{border:2px solid;border-radius:6px;padding:3px 8px;font-size:.82rem;background:#fff;
+    font-family:ui-monospace,Menlo,monospace}
+  .boat.alpha{border-color:var(--alpha);color:var(--alpha)}
+  .boat.beta{border-color:var(--beta);color:var(--beta)}
+  .boat.gamma{border-color:var(--gamma);color:var(--gamma)}
+  .phase{font-size:1.05rem;font-weight:bold;margin:12px 0 2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .stat .v{font-size:1.5rem;font-variant-numeric:tabular-nums}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0;font-size:.92rem}
+  canvas{width:100%;height:220px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  #loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;
+    justify-content:center;font-size:1.2rem;z-index:10}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
+  @media (max-width:680px){.scene{grid-template-columns:1fr}.zone{min-height:150px}}
+  @media (prefers-reduced-motion: reduce){
+    .water{transition:none}
+    *{animation:none!important}
+  }
+  body.reduced .water{transition:none}
+</style>
+</head>
+<body>
+<div id="loading" role="status">Loading simulation…</div>
+<main>
+  <h1>Canal Lock Protocol</h1>
+  <p class="sub">Rate limiting as a canal lock: boats (requests) batch into a chamber,
+     the water level changes, then they leave through a narrow downstream gate —
+     one per tick. Bursts are smoothed downstream, at latency cost.</p>
+  <span class="honest">In-browser simulation — toy model, no real traffic, no network calls</span>
+
+  <div class="controls" role="group" aria-label="Simulation controls">
+    <button id="burst" class="primary" type="button">Send burst (+24 boats)</button>
+    <button id="add" type="button">Add one boat</button>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+    <button id="step" type="button">Step one tick</button>
+    <button id="auto" type="button" aria-pressed="true">Steady arrivals: on</button>
+    <button id="motion" type="button" aria-pressed="false">Reduce motion</button>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p class="sub">Keyboard: <kbd>B</kbd> burst · <kbd>P</kbd> pause/resume · <kbd>S</kbd> step ·
+     all buttons are reachable with <kbd>Tab</kbd> and activated with <kbd>Enter</kbd>/<kbd>Space</kbd>.</p>
+
+  <div class="legend" aria-label="Tenant legend">
+    <span><span class="boat alpha">▲ A1 · Alpha</span> tenant Alpha (triangle)</span>
+    <span><span class="boat beta">● B1 · Beta</span> tenant Beta (circle)</span>
+    <span><span class="boat gamma">■ G1 · Gamma</span> tenant Gamma (square)</span>
+  </div>
+
+  <section class="scene" aria-label="Canal cross-section">
+    <div class="zone">
+      <h2>Upstream queue</h2>
+      <p class="level">High water level · waiting to enter</p>
+      <div class="boats" id="queue"></div>
+    </div>
+    <div class="zone chamber">
+      <h2>Lock chamber (capacity 8)</h2>
+      <p class="level" id="chamberLevel">Water level: high</p>
+      <div class="water" id="water" style="height:78%"></div>
+      <div class="boats" id="chamber"></div>
+    </div>
+    <div class="zone">
+      <h2>Downstream</h2>
+      <p class="level">Low water level · narrow gate, 1 boat/tick</p>
+      <div class="boats" id="downstream"></div>
+    </div>
+  </section>
+
+  <p class="phase" id="phase" aria-live="polite">Phase: loading gates open</p>
+  <p class="sub" id="model"></p>
+
+  <section class="grid" aria-label="Counters">
+    <div class="stat"><div class="k">Tick</div><div class="v" id="sTick">0</div></div>
+    <div class="stat"><div class="k">Arrived</div><div class="v" id="sArrived">0</div></div>
+    <div class="stat"><div class="k">Queued upstream</div><div class="v" id="sQueued">0</div></div>
+    <div class="stat"><div class="k">Departed (canal)</div><div class="v" id="sDeparted">0</div></div>
+    <div class="stat"><div class="k">Departed (token bucket)</div><div class="v" id="sToken">0</div></div>
+    <div class="stat"><div class="k">Lock cycles</div><div class="v" id="sCycles">0</div></div>
+    <div class="stat"><div class="k">Water used (units)</div><div class="v" id="sWater">0</div></div>
+    <div class="stat"><div class="k">Water / departed boat</div><div class="v" id="sWpb">—</div></div>
+    <div class="stat"><div class="k">Peak downstream / tick — canal</div><div class="v" id="sPeakCanal">0</div></div>
+    <div class="stat"><div class="k">Peak downstream / tick — token</div><div class="v" id="sPeakToken">0</div></div>
+    <div class="stat"><div class="k">Mean latency (ticks) — canal</div><div class="v" id="sLatCanal">—</div></div>
+    <div class="stat"><div class="k">Mean latency (ticks) — token</div><div class="v" id="sLatToken">—</div></div>
+  </section>
+
+  <h2>Downstream flow per tick — canal vs token bucket</h2>
+  <p class="sub">Same arrivals, same mean rate. The token bucket (dashed, labelled “token”)
+     dumps its saved burst allowance at once; the canal (solid, labelled “canal”)
+     meters boats out one per tick after the level change. The canal peak is lower;
+     its latency is higher. That trade is the whole protocol.</p>
+  <canvas id="graph" width="1000" height="220" role="img"
+    aria-label="Line graph of boats departing downstream per tick for canal and token bucket policies"></canvas>
+  <p class="sub" id="graphSummary" aria-live="polite"></p>
+
+  <h2>How to read this</h2>
+  <ul>
+    <li><strong>Cycle:</strong> gates open and up to 8 boats load (1 tick) → chamber
+        level falls to downstream (3 ticks) → boats exit one per tick → chamber
+        refills to upstream level (2 ticks, 100 water units per cycle).</li>
+    <li><strong>Token bucket baseline:</strong> refill 8/14 ≈ 0.57 tokens per tick
+        (chamber capacity ÷ full-cycle ticks, so the mean rate matches), burst
+        allowance 8, starting full. It can release 8 boats in a single tick.</li>
+    <li><strong>Honest limits:</strong> this page is a visual toy of the model in
+        CONTRACT.md / SPEC.md. Real numbers come from the Python core and bench,
+        not from this animation. Batching smooths bursts but adds waiting time,
+        and a half-empty chamber wastes water per boat — watch that counter
+        during steady arrivals.</li>
+  </ul>
+  <noscript><p><strong>JavaScript is off:</strong> the simulation cannot run, but the
+    model is described above and in CONTRACT.md.</p></noscript>
+</main>
+
+<script>
+"use strict";
+/* Canal Lock Protocol demo — self-contained in-browser simulation.
+   Mirrors CONTRACT.md defaults: capacity 8, gate 1, fill/empty level
+   change, 100 water units per cycle. Departure model: metered exit,
+   one boat per tick through the downstream gate. Token bucket mean
+   rate = capacity / full-cycle ticks = 8/14 per tick, burst = 8. */
+var CAP = 8, GATE = 1, LEVEL = 3, REFILL = 2, WATER = 100;
+var CYCLE_TICKS = GATE + LEVEL + CAP + REFILL; // 14
+var TOKEN_RATE = CAP / CYCLE_TICKS;
+var TENANTS = [
+  {key:"alpha", name:"Alpha", shape:"▲", prefix:"A"},
+  {key:"beta",  name:"Beta",  shape:"●", prefix:"B"},
+  {key:"gamma", name:"Gamma", shape:"■", prefix:"G"}
+];
+var $ = function(id){ return document.getElementById(id); };
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var S;
+function freshState(){
+  return {tick:0, seq:{alpha:0,beta:0,gamma:0}, nextTenant:0,
+    queue:[], chamber:[], downstream:[], phase:"load", phaseLeft:GATE,
+    arrived:0, departed:0, cycles:0, water:0,
+    tokenQueue:[], tokens:CAP, tokenDeparted:0,
+    canalSeries:[], tokenSeries:[], latCanal:[], latToken:[],
+    paused:false, auto:true};
+}
+function makeBoat(){
+  var t = TENANTS[S.nextTenant % TENANTS.length]; S.nextTenant++;
+  S.seq[t.key]++;
+  return {id:t.prefix + S.seq[t.key], tenant:t, arrival:S.tick};
+}
+function arrive(n){
+  for(var i=0;i<n;i++){
+    var b = makeBoat(); S.arrived++;
+    S.queue.push(b);
+    S.tokenQueue.push({id:b.id, arrival:b.arrival});
+  }
+}
+function mean(a){ return a.length ? a.reduce(function(x,y){return x+y;},0)/a.length : null; }
+function fmt(x){ return x===null ? "—" : x.toFixed(1); }
+
+function tick(){
+  S.tick++;
+  if(S.auto && S.tick % 3 === 0) arrive(1);
+  var canalOut = 0;
+  if(S.phase === "load"){
+    while(S.chamber.length < CAP && S.queue.length) S.chamber.push(S.queue.shift());
+    if(S.chamber.length){ S.phase = "level"; S.phaseLeft = LEVEL; S.cycles++; S.water += WATER; }
+  } else if(S.phase === "level"){
+    if(--S.phaseLeft <= 0) S.phase = "exit";
+  } else if(S.phase === "exit"){
+    if(S.chamber.length){
+      var b = S.chamber.shift(); canalOut = 1; S.departed++;
+      S.latCanal.push(S.tick - b.arrival);
+      S.downstream.unshift(b); S.downstream = S.downstream.slice(0,8);
+    }
+    if(!S.chamber.length){ S.phase = "refill"; S.phaseLeft = REFILL; }
+  } else if(S.phase === "refill"){
+    if(--S.phaseLeft <= 0) S.phase = "load";
+  }
+  // Token bucket on the same arrivals.
+  S.tokens = Math.min(CAP, S.tokens + TOKEN_RATE);
+  var tokenOut = 0;
+  while(S.tokenQueue.length && S.tokens >= 1){
+    var tb = S.tokenQueue.shift(); S.tokens -= 1; tokenOut++; S.tokenDeparted++;
+    S.latToken.push(S.tick - tb.arrival);
+  }
+  S.canalSeries.push(canalOut); S.tokenSeries.push(tokenOut);
+  if(S.canalSeries.length > 90){ S.canalSeries.shift(); S.tokenSeries.shift(); }
+  render();
+}
+function boatEl(b){
+  var s = document.createElement("span");
+  s.className = "boat " + b.tenant.key;
+  s.textContent = b.tenant.shape + " " + b.id + " · " + b.tenant.name;
+  return s;
+}
+function fill(el, boats, cap){
+  el.textContent = "";
+  boats.slice(0, cap).forEach(function(b){ el.appendChild(boatEl(b)); });
+  if(boats.length > cap){
+    var more = document.createElement("span");
+    more.className = "boat"; more.textContent = "+" + (boats.length - cap) + " more waiting";
+    el.appendChild(more);
+  }
+  if(!boats.length){
+    var none = document.createElement("span");
+    none.className = "level"; none.textContent = "(empty)";
+    el.appendChild(none);
+  }
+}
+var PHASE_TEXT = {
+  load:"Phase: upstream gates open — boats loading into the chamber",
+  level:"Phase: gates closed — chamber level falling to downstream",
+  exit:"Phase: downstream gates open — boats exiting one per tick",
+  refill:"Phase: chamber empty — refilling to upstream level (water spent)"
+};
+var LEVEL_PCT = {load:78, level:30, exit:22, refill:78};
+function render(){
+  fill($("queue"), S.queue, 24);
+  fill($("chamber"), S.chamber, CAP);
+  fill($("downstream"), S.downstream, 8);
+  $("water").style.height = LEVEL_PCT[S.phase] + "%";
+  $("chamberLevel").textContent = "Water level: " +
+    (S.phase === "load" || S.phase === "refill" ? "high (upstream)" : "low (downstream)");
+  $("phase").textContent = PHASE_TEXT[S.phase] +
+    (S.phase === "load" && !S.chamber.length && !S.queue.length ? " — waiting for boats" : "");
+  $("sTick").textContent = S.tick;
+  $("sArrived").textContent = S.arrived;
+  $("sQueued").textContent = S.queue.length;
+  $("sDeparted").textContent = S.departed;
+  $("sToken").textContent = S.tokenDeparted;
+  $("sCycles").textContent = S.cycles;
+  $("sWater").textContent = S.water;
+  $("sWpb").textContent = S.departed ? (S.water / S.departed).toFixed(1) : "—";
+  var peakC = Math.max.apply(null, S.canalSeries.concat([0]));
+  var peakT = Math.max.apply(null, S.tokenSeries.concat([0]));
+  $("sPeakCanal").textContent = peakC;
+  $("sPeakToken").textContent = peakT;
+  $("sLatCanal").textContent = fmt(mean(S.latCanal));
+  $("sLatToken").textContent = fmt(mean(S.latToken));
+  $("graphSummary").textContent = "Last " + S.canalSeries.length + " ticks: canal peak " +
+    peakC + " boats/tick, token bucket peak " + peakT + " boats/tick. " +
+    "Mean latency canal " + fmt(mean(S.latCanal)) + " ticks vs token " +
+    fmt(mean(S.latToken)) + " ticks.";
+  drawGraph(peakC, peakT);
+}
+function drawGraph(peakC, peakT){
+  var c = $("graph"), ctx = c.getContext("2d");
+  var W = c.width, H = c.height, pad = 34;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "#fffdf6"; ctx.fillRect(0,0,W,H);
+  var maxY = Math.max(8, peakC, peakT);
+  ctx.strokeStyle = "#c9c2ae"; ctx.fillStyle = "#5a6b68";
+  ctx.font = "13px Georgia, serif"; ctx.lineWidth = 1;
+  for(var y=0;y<=maxY;y+=2){
+    var yy = H - pad - (y/maxY)*(H - pad*1.6);
+    ctx.beginPath(); ctx.moveTo(pad,yy); ctx.lineTo(W-10,yy); ctx.stroke();
+    ctx.fillText(String(y), 8, yy+4);
+  }
+  ctx.fillText("boats departing per tick →", pad, 16);
+  function series(data, color, dashed, label, labelY){
+    if(data.length < 2) return;
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    ctx.setLineDash(dashed ? [7,5] : []);
+    ctx.beginPath();
+    data.forEach(function(v,i){
+      var x = pad + (i/89)*(W-pad-16);
+      var yy = H - pad - (v/maxY)*(H - pad*1.6);
+      if(i===0) ctx.moveTo(x,yy); else { ctx.lineTo(x,yy); }
+    });
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = color; ctx.font = "bold 14px Georgia, serif";
+    ctx.fillText(label, W-170, labelY);
+  }
+  series(S.tokenSeries, "#b26a00", true, "–– token bucket", 34);
+  series(S.canalSeries, "#14532d", false, "–– canal lock", 54);
+}
+function setPaused(p){
+  S.paused = p;
+  $("pause").textContent = p ? "Resume" : "Pause";
+  $("pause").setAttribute("aria-pressed", String(p));
+}
+function reset(){
+  var auto = S ? S.auto : true;
+  S = freshState(); S.auto = auto;
+  $("auto").textContent = "Steady arrivals: " + (auto ? "on" : "off");
+  $("auto").setAttribute("aria-pressed", String(auto));
+  setPaused(false);
+  arrive(6);
+  render();
+}
+$("burst").addEventListener("click", function(){ arrive(24); render(); });
+$("add").addEventListener("click", function(){ arrive(1); render(); });
+$("pause").addEventListener("click", function(){ setPaused(!S.paused); });
+$("step").addEventListener("click", function(){ tick(); });
+$("reset").addEventListener("click", reset);
+$("auto").addEventListener("click", function(){
+  S.auto = !S.auto;
+  $("auto").textContent = "Steady arrivals: " + (S.auto ? "on" : "off");
+  $("auto").setAttribute("aria-pressed", String(S.auto));
+});
+function applyMotion(){
+  document.body.classList.toggle("reduced", reduced);
+  $("motion").setAttribute("aria-pressed", String(reduced));
+}
+$("motion").addEventListener("click", function(){ reduced = !reduced; applyMotion(); });
+document.addEventListener("keydown", function(e){
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  var tag = (e.target && e.target.tagName) || "";
+  if(tag === "INPUT" || tag === "TEXTAREA") return;
+  var k = e.key.toLowerCase();
+  if(k === "b"){ arrive(24); render(); }
+  else if(k === "p"){ setPaused(!S.paused); }
+  else if(k === "s"){ tick(); }
+});
+$("model").textContent = "Model: capacity " + CAP + ", load " + GATE + " tick, level change " +
+  LEVEL + " ticks, metered exit 1/tick, refill " + REFILL + " ticks, " + WATER +
+  " water units/cycle. Token bucket: " + CAP + "/" + CYCLE_TICKS + " tokens/tick, burst " + CAP + ".";
+applyMotion();
+reset();
+$("loading").remove();
+setInterval(function(){ if(!S.paused) tick(); }, 450);
+</script>
+</body>
+</html>
