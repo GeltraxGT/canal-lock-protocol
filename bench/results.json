@@ -1,0 +1,3385 @@
+{
+  "config": {
+    "chamber_capacity": 8,
+    "chambers": 1,
+    "empty_ticks": 3,
+    "fill_ticks": 3,
+    "gate_ticks": 1,
+    "max_wait": null,
+    "water_per_cycle": 100
+  },
+  "note": "Canal Lock Protocol benchmark. Discrete-tick simulation only; synthetic scenarios; see SPEC.md honest limits. Every number here was produced by running the canallock core; this file is never hand-written.",
+  "policies": [
+    "canal_fifo",
+    "canal_fair",
+    "token_bucket",
+    "leaky_bucket"
+  ],
+  "results": {
+    "burst": {
+      "canal_fair": {
+        "aggregate": {
+          "completed": {
+            "max": 80.0,
+            "mean": 80.0,
+            "min": 80.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 10.0,
+            "mean": 10.0,
+            "min": 10.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.5095541401273885,
+            "mean": 0.5095541401273885,
+            "min": 0.5095541401273885,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24990871840642623,
+            "mean": 0.24990871840642623,
+            "min": 0.24990871840642623,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9998118461654248,
+            "mean": 0.9998118461654248,
+            "min": 0.9998118461654248,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 156.0,
+            "mean": 156.0,
+            "min": 156.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 80.5,
+            "mean": 80.5,
+            "min": 80.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 152.0,
+            "mean": 152.0,
+            "min": 152.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 1.9625,
+            "mean": 1.9625,
+            "min": 1.9625,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.5,
+            "mean": 12.5,
+            "min": 12.5,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 42,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 43,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 44,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 45,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 46,
+            "water_per_boat": 12.5
+          }
+        ]
+      },
+      "canal_fifo": {
+        "aggregate": {
+          "completed": {
+            "max": 80.0,
+            "mean": 80.0,
+            "min": 80.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 10.0,
+            "mean": 10.0,
+            "min": 10.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.5095541401273885,
+            "mean": 0.5095541401273885,
+            "min": 0.5095541401273885,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24990871840642623,
+            "mean": 0.24990871840642623,
+            "min": 0.24990871840642623,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9998118461654248,
+            "mean": 0.9998118461654248,
+            "min": 0.9998118461654248,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 156.0,
+            "mean": 156.0,
+            "min": 156.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 80.5,
+            "mean": 80.5,
+            "min": 80.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 152.0,
+            "mean": 152.0,
+            "min": 152.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 1.9625,
+            "mean": 1.9625,
+            "min": 1.9625,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.5,
+            "mean": 12.5,
+            "min": 12.5,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 42,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 43,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 44,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 45,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 80,
+            "cycles": 10,
+            "departures_ticks": 157,
+            "downstream_mean": 0.5095541401273885,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24990871840642623,
+            "dropped": 0,
+            "jain_fairness": 0.9998118461654248,
+            "latency_max": 156.0,
+            "latency_mean": 80.5,
+            "latency_p95": 152.0,
+            "peak_to_mean": 1.9625,
+            "seed": 46,
+            "water_per_boat": 12.5
+          }
+        ]
+      },
+      "leaky_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 80.0,
+            "mean": 80.0,
+            "min": 80.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.4968944099378882,
+            "mean": 0.49689440993788814,
+            "min": 0.4968944099378882,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.2499903553103661,
+            "mean": 0.2499903553103661,
+            "min": 0.2499903553103661,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9992569475404963,
+            "mean": 0.9992569475404963,
+            "min": 0.9992569475404963,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 160.0,
+            "mean": 160.0,
+            "min": 160.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 81.0,
+            "mean": 81.0,
+            "min": 81.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 152.0,
+            "mean": 152.0,
+            "min": 152.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.0125,
+            "mean": 2.0125,
+            "min": 2.0125,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 161,
+            "downstream_mean": 0.4968944099378882,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2499903553103661,
+            "dropped": 0,
+            "jain_fairness": 0.9992569475404963,
+            "latency_max": 160.0,
+            "latency_mean": 81.0,
+            "latency_p95": 152.0,
+            "peak_to_mean": 2.0125,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 161,
+            "downstream_mean": 0.4968944099378882,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2499903553103661,
+            "dropped": 0,
+            "jain_fairness": 0.9992569475404963,
+            "latency_max": 160.0,
+            "latency_mean": 81.0,
+            "latency_p95": 152.0,
+            "peak_to_mean": 2.0125,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 161,
+            "downstream_mean": 0.4968944099378882,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2499903553103661,
+            "dropped": 0,
+            "jain_fairness": 0.9992569475404963,
+            "latency_max": 160.0,
+            "latency_mean": 81.0,
+            "latency_p95": 152.0,
+            "peak_to_mean": 2.0125,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 161,
+            "downstream_mean": 0.4968944099378882,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2499903553103661,
+            "dropped": 0,
+            "jain_fairness": 0.9992569475404963,
+            "latency_max": 160.0,
+            "latency_mean": 81.0,
+            "latency_p95": 152.0,
+            "peak_to_mean": 2.0125,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 161,
+            "downstream_mean": 0.4968944099378882,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2499903553103661,
+            "dropped": 0,
+            "jain_fairness": 0.9992569475404963,
+            "latency_max": 160.0,
+            "latency_mean": 81.0,
+            "latency_p95": 152.0,
+            "peak_to_mean": 2.0125,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      },
+      "token_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 80.0,
+            "mean": 80.0,
+            "min": 80.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.5517241379310345,
+            "mean": 0.5517241379310345,
+            "min": 0.5517241379310345,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 8.0,
+            "mean": 8.0,
+            "min": 8.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.6335315101070155,
+            "mean": 0.6335315101070155,
+            "min": 0.6335315101070155,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9990904885311729,
+            "mean": 0.9990904885311729,
+            "min": 0.9990904885311729,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 144.0,
+            "mean": 144.0,
+            "min": 144.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 65.7,
+            "mean": 65.7,
+            "min": 65.7,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 136.0,
+            "mean": 136.0,
+            "min": 136.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 14.5,
+            "mean": 14.5,
+            "min": 14.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 145,
+            "downstream_mean": 0.5517241379310345,
+            "downstream_peak": 8,
+            "downstream_variance": 0.6335315101070155,
+            "dropped": 0,
+            "jain_fairness": 0.9990904885311729,
+            "latency_max": 144.0,
+            "latency_mean": 65.7,
+            "latency_p95": 136.0,
+            "peak_to_mean": 14.5,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 145,
+            "downstream_mean": 0.5517241379310345,
+            "downstream_peak": 8,
+            "downstream_variance": 0.6335315101070155,
+            "dropped": 0,
+            "jain_fairness": 0.9990904885311729,
+            "latency_max": 144.0,
+            "latency_mean": 65.7,
+            "latency_p95": 136.0,
+            "peak_to_mean": 14.5,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 145,
+            "downstream_mean": 0.5517241379310345,
+            "downstream_peak": 8,
+            "downstream_variance": 0.6335315101070155,
+            "dropped": 0,
+            "jain_fairness": 0.9990904885311729,
+            "latency_max": 144.0,
+            "latency_mean": 65.7,
+            "latency_p95": 136.0,
+            "peak_to_mean": 14.5,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 145,
+            "downstream_mean": 0.5517241379310345,
+            "downstream_peak": 8,
+            "downstream_variance": 0.6335315101070155,
+            "dropped": 0,
+            "jain_fairness": 0.9990904885311729,
+            "latency_max": 144.0,
+            "latency_mean": 65.7,
+            "latency_p95": 136.0,
+            "peak_to_mean": 14.5,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 80,
+            "cycles": 0,
+            "departures_ticks": 145,
+            "downstream_mean": 0.5517241379310345,
+            "downstream_peak": 8,
+            "downstream_variance": 0.6335315101070155,
+            "dropped": 0,
+            "jain_fairness": 0.9990904885311729,
+            "latency_max": 144.0,
+            "latency_mean": 65.7,
+            "latency_p95": 136.0,
+            "peak_to_mean": 14.5,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      }
+    },
+    "hog": {
+      "canal_fair": {
+        "aggregate": {
+          "completed": {
+            "max": 140.0,
+            "mean": 140.0,
+            "min": 140.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 18.0,
+            "mean": 18.0,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.498220640569395,
+            "mean": 0.498220640569395,
+            "min": 0.498220640569395,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24999683388001673,
+            "mean": 0.24999683388001676,
+            "min": 0.24999683388001673,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.48795415387058927,
+            "mean": 0.48795415387058927,
+            "min": 0.48795415387058927,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 280.0,
+            "mean": 280.0,
+            "min": 280.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 126.98571428571428,
+            "mean": 126.9857142857143,
+            "min": 126.98571428571428,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 265.0,
+            "mean": 265.0,
+            "min": 265.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.007142857142857,
+            "mean": 2.007142857142857,
+            "min": 2.007142857142857,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.857142857142858,
+            "mean": 12.857142857142858,
+            "min": 12.857142857142858,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.48795415387058927,
+            "latency_max": 280.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 265.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 42,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.48795415387058927,
+            "latency_max": 280.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 265.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 43,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.48795415387058927,
+            "latency_max": 280.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 265.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 44,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.48795415387058927,
+            "latency_max": 280.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 265.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 45,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.48795415387058927,
+            "latency_max": 280.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 265.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 46,
+            "water_per_boat": 12.857142857142858
+          }
+        ]
+      },
+      "canal_fifo": {
+        "aggregate": {
+          "completed": {
+            "max": 140.0,
+            "mean": 140.0,
+            "min": 140.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 18.0,
+            "mean": 18.0,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.498220640569395,
+            "mean": 0.498220640569395,
+            "min": 0.498220640569395,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24999683388001673,
+            "mean": 0.24999683388001676,
+            "min": 0.24999683388001673,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9804948314013434,
+            "mean": 0.9804948314013433,
+            "min": 0.9804948314013434,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 241.0,
+            "mean": 241.0,
+            "min": 241.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 126.98571428571428,
+            "mean": 126.9857142857143,
+            "min": 126.98571428571428,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 231.0,
+            "mean": 231.0,
+            "min": 231.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.007142857142857,
+            "mean": 2.007142857142857,
+            "min": 2.007142857142857,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.857142857142858,
+            "mean": 12.857142857142858,
+            "min": 12.857142857142858,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9804948314013434,
+            "latency_max": 241.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 231.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 42,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9804948314013434,
+            "latency_max": 241.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 231.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 43,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9804948314013434,
+            "latency_max": 241.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 231.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 44,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9804948314013434,
+            "latency_max": 241.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 231.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 45,
+            "water_per_boat": 12.857142857142858
+          },
+          {
+            "completed": 140,
+            "cycles": 18,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9804948314013434,
+            "latency_max": 241.0,
+            "latency_mean": 126.98571428571428,
+            "latency_p95": 231.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 46,
+            "water_per_boat": 12.857142857142858
+          }
+        ]
+      },
+      "leaky_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 140.0,
+            "mean": 140.0,
+            "min": 140.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.498220640569395,
+            "mean": 0.498220640569395,
+            "min": 0.498220640569395,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24999683388001673,
+            "mean": 0.24999683388001676,
+            "min": 0.24999683388001673,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9808672025359447,
+            "mean": 0.9808672025359447,
+            "min": 0.9808672025359447,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 240.0,
+            "mean": 240.0,
+            "min": 240.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 127.42857142857143,
+            "mean": 127.42857142857142,
+            "min": 127.42857142857143,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 230.0,
+            "mean": 230.0,
+            "min": 230.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.007142857142857,
+            "mean": 2.007142857142857,
+            "min": 2.007142857142857,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9808672025359447,
+            "latency_max": 240.0,
+            "latency_mean": 127.42857142857143,
+            "latency_p95": 230.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9808672025359447,
+            "latency_max": 240.0,
+            "latency_mean": 127.42857142857143,
+            "latency_p95": 230.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9808672025359447,
+            "latency_max": 240.0,
+            "latency_mean": 127.42857142857143,
+            "latency_p95": 230.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9808672025359447,
+            "latency_max": 240.0,
+            "latency_mean": 127.42857142857143,
+            "latency_p95": 230.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 281,
+            "downstream_mean": 0.498220640569395,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24999683388001673,
+            "dropped": 0,
+            "jain_fairness": 0.9808672025359447,
+            "latency_max": 240.0,
+            "latency_mean": 127.42857142857143,
+            "latency_p95": 230.0,
+            "peak_to_mean": 2.007142857142857,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      },
+      "token_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 140.0,
+            "mean": 140.0,
+            "min": 140.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.5283018867924528,
+            "mean": 0.5283018867924528,
+            "min": 0.5283018867924528,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 8.0,
+            "mean": 8.0,
+            "min": 8.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.46051975792096833,
+            "mean": 0.46051975792096833,
+            "min": 0.46051975792096833,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9767445569639555,
+            "mean": 0.9767445569639556,
+            "min": 0.9767445569639555,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 224.0,
+            "mean": 224.0,
+            "min": 224.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 111.82857142857142,
+            "mean": 111.82857142857142,
+            "min": 111.82857142857142,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 214.0,
+            "mean": 214.0,
+            "min": 214.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 15.142857142857142,
+            "mean": 15.142857142857142,
+            "min": 15.142857142857142,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 265,
+            "downstream_mean": 0.5283018867924528,
+            "downstream_peak": 8,
+            "downstream_variance": 0.46051975792096833,
+            "dropped": 0,
+            "jain_fairness": 0.9767445569639555,
+            "latency_max": 224.0,
+            "latency_mean": 111.82857142857142,
+            "latency_p95": 214.0,
+            "peak_to_mean": 15.142857142857142,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 265,
+            "downstream_mean": 0.5283018867924528,
+            "downstream_peak": 8,
+            "downstream_variance": 0.46051975792096833,
+            "dropped": 0,
+            "jain_fairness": 0.9767445569639555,
+            "latency_max": 224.0,
+            "latency_mean": 111.82857142857142,
+            "latency_p95": 214.0,
+            "peak_to_mean": 15.142857142857142,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 265,
+            "downstream_mean": 0.5283018867924528,
+            "downstream_peak": 8,
+            "downstream_variance": 0.46051975792096833,
+            "dropped": 0,
+            "jain_fairness": 0.9767445569639555,
+            "latency_max": 224.0,
+            "latency_mean": 111.82857142857142,
+            "latency_p95": 214.0,
+            "peak_to_mean": 15.142857142857142,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 265,
+            "downstream_mean": 0.5283018867924528,
+            "downstream_peak": 8,
+            "downstream_variance": 0.46051975792096833,
+            "dropped": 0,
+            "jain_fairness": 0.9767445569639555,
+            "latency_max": 224.0,
+            "latency_mean": 111.82857142857142,
+            "latency_p95": 214.0,
+            "peak_to_mean": 15.142857142857142,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 140,
+            "cycles": 0,
+            "departures_ticks": 265,
+            "downstream_mean": 0.5283018867924528,
+            "downstream_peak": 8,
+            "downstream_variance": 0.46051975792096833,
+            "dropped": 0,
+            "jain_fairness": 0.9767445569639555,
+            "latency_max": 224.0,
+            "latency_mean": 111.82857142857142,
+            "latency_p95": 214.0,
+            "peak_to_mean": 15.142857142857142,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      }
+    },
+    "mixed_sizes": {
+      "canal_fair": {
+        "aggregate": {
+          "completed": {
+            "max": 90.0,
+            "mean": 90.0,
+            "min": 90.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 37.0,
+            "mean": 36.4,
+            "min": 35.0,
+            "n": 5,
+            "stdev_population": 0.8
+          },
+          "downstream_mean": {
+            "max": 0.19736842105263158,
+            "mean": 0.19576148517220493,
+            "min": 0.19148936170212766,
+            "n": 5,
+            "stdev_population": 0.002159828041094071
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.1584141274238227,
+            "mean": 0.15743426123821042,
+            "min": 0.1548211860570394,
+            "n": 5,
+            "stdev_population": 0.0013208158935724735
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9997055174933934,
+            "mean": 0.9990860303736687,
+            "min": 0.9972223943323544,
+            "n": 5,
+            "stdev_population": 0.0009511794694530527
+          },
+          "latency_max": {
+            "max": 29.0,
+            "mean": 22.6,
+            "min": 19.0,
+            "n": 5,
+            "stdev_population": 3.4409301068170506
+          },
+          "latency_mean": {
+            "max": 14.633333333333333,
+            "mean": 13.513333333333332,
+            "min": 12.777777777777779,
+            "n": 5,
+            "stdev_population": 0.6294579286581565
+          },
+          "latency_p95": {
+            "max": 22.0,
+            "mean": 19.4,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 1.3564659966250536
+          },
+          "peak_to_mean": {
+            "max": 5.222222222222222,
+            "mean": 5.108888888888889,
+            "min": 5.066666666666666,
+            "n": 5,
+            "stdev_population": 0.05726266100766725
+          },
+          "water_per_boat": {
+            "max": 41.111111111111114,
+            "mean": 40.44444444444444,
+            "min": 38.888888888888886,
+            "n": 5,
+            "stdev_population": 0.8888888888888914
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 458,
+            "downstream_mean": 0.1965065502183406,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1578917259396274,
+            "dropped": 0,
+            "jain_fairness": 0.9997055174933934,
+            "latency_max": 23.0,
+            "latency_mean": 13.38888888888889,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0888888888888895,
+            "seed": 42,
+            "water_per_boat": 41.111111111111114
+          },
+          {
+            "completed": 90,
+            "cycles": 35,
+            "departures_ticks": 470,
+            "downstream_mean": 0.19148936170212766,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1548211860570394,
+            "dropped": 0,
+            "jain_fairness": 0.9972223943323544,
+            "latency_max": 29.0,
+            "latency_mean": 14.633333333333333,
+            "latency_p95": 22.0,
+            "peak_to_mean": 5.222222222222222,
+            "seed": 43,
+            "water_per_boat": 38.888888888888886
+          },
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 456,
+            "downstream_mean": 0.19736842105263158,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1584141274238227,
+            "dropped": 0,
+            "jain_fairness": 0.9991838092713028,
+            "latency_max": 19.0,
+            "latency_mean": 12.777777777777779,
+            "latency_p95": 18.0,
+            "peak_to_mean": 5.066666666666666,
+            "seed": 44,
+            "water_per_boat": 41.111111111111114
+          },
+          {
+            "completed": 90,
+            "cycles": 36,
+            "departures_ticks": 458,
+            "downstream_mean": 0.1965065502183406,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1578917259396274,
+            "dropped": 0,
+            "jain_fairness": 0.9996501186604151,
+            "latency_max": 21.0,
+            "latency_mean": 13.644444444444444,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0888888888888895,
+            "seed": 45,
+            "water_per_boat": 40.0
+          },
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 457,
+            "downstream_mean": 0.19693654266958424,
+            "downstream_peak": 1,
+            "downstream_variance": 0.15815254083093525,
+            "dropped": 0,
+            "jain_fairness": 0.9996683121108779,
+            "latency_max": 21.0,
+            "latency_mean": 13.122222222222222,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0777777777777775,
+            "seed": 46,
+            "water_per_boat": 41.111111111111114
+          }
+        ]
+      },
+      "canal_fifo": {
+        "aggregate": {
+          "completed": {
+            "max": 90.0,
+            "mean": 90.0,
+            "min": 90.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 37.0,
+            "mean": 36.4,
+            "min": 35.0,
+            "n": 5,
+            "stdev_population": 0.8
+          },
+          "downstream_mean": {
+            "max": 0.19736842105263158,
+            "mean": 0.19576148517220493,
+            "min": 0.19148936170212766,
+            "n": 5,
+            "stdev_population": 0.002159828041094071
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.1584141274238227,
+            "mean": 0.15743426123821042,
+            "min": 0.1548211860570394,
+            "n": 5,
+            "stdev_population": 0.0013208158935724735
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9997055174933934,
+            "mean": 0.9990860303736687,
+            "min": 0.9972223943323544,
+            "n": 5,
+            "stdev_population": 0.0009511794694530527
+          },
+          "latency_max": {
+            "max": 29.0,
+            "mean": 22.6,
+            "min": 19.0,
+            "n": 5,
+            "stdev_population": 3.4409301068170506
+          },
+          "latency_mean": {
+            "max": 14.633333333333333,
+            "mean": 13.513333333333332,
+            "min": 12.777777777777779,
+            "n": 5,
+            "stdev_population": 0.6294579286581565
+          },
+          "latency_p95": {
+            "max": 22.0,
+            "mean": 19.4,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 1.3564659966250536
+          },
+          "peak_to_mean": {
+            "max": 5.222222222222222,
+            "mean": 5.108888888888889,
+            "min": 5.066666666666666,
+            "n": 5,
+            "stdev_population": 0.05726266100766725
+          },
+          "water_per_boat": {
+            "max": 41.111111111111114,
+            "mean": 40.44444444444444,
+            "min": 38.888888888888886,
+            "n": 5,
+            "stdev_population": 0.8888888888888914
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 458,
+            "downstream_mean": 0.1965065502183406,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1578917259396274,
+            "dropped": 0,
+            "jain_fairness": 0.9997055174933934,
+            "latency_max": 23.0,
+            "latency_mean": 13.38888888888889,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0888888888888895,
+            "seed": 42,
+            "water_per_boat": 41.111111111111114
+          },
+          {
+            "completed": 90,
+            "cycles": 35,
+            "departures_ticks": 470,
+            "downstream_mean": 0.19148936170212766,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1548211860570394,
+            "dropped": 0,
+            "jain_fairness": 0.9972223943323544,
+            "latency_max": 29.0,
+            "latency_mean": 14.633333333333333,
+            "latency_p95": 22.0,
+            "peak_to_mean": 5.222222222222222,
+            "seed": 43,
+            "water_per_boat": 38.888888888888886
+          },
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 456,
+            "downstream_mean": 0.19736842105263158,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1584141274238227,
+            "dropped": 0,
+            "jain_fairness": 0.9991838092713028,
+            "latency_max": 19.0,
+            "latency_mean": 12.777777777777779,
+            "latency_p95": 18.0,
+            "peak_to_mean": 5.066666666666666,
+            "seed": 44,
+            "water_per_boat": 41.111111111111114
+          },
+          {
+            "completed": 90,
+            "cycles": 36,
+            "departures_ticks": 458,
+            "downstream_mean": 0.1965065502183406,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1578917259396274,
+            "dropped": 0,
+            "jain_fairness": 0.9996501186604151,
+            "latency_max": 21.0,
+            "latency_mean": 13.644444444444444,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0888888888888895,
+            "seed": 45,
+            "water_per_boat": 40.0
+          },
+          {
+            "completed": 90,
+            "cycles": 37,
+            "departures_ticks": 457,
+            "downstream_mean": 0.19693654266958424,
+            "downstream_peak": 1,
+            "downstream_variance": 0.15815254083093525,
+            "dropped": 0,
+            "jain_fairness": 0.9996683121108779,
+            "latency_max": 21.0,
+            "latency_mean": 13.122222222222222,
+            "latency_p95": 19.0,
+            "peak_to_mean": 5.0777777777777775,
+            "seed": 46,
+            "water_per_boat": 41.111111111111114
+          }
+        ]
+      },
+      "leaky_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 90.0,
+            "mean": 90.0,
+            "min": 90.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.20089285714285715,
+            "mean": 0.1993181818181818,
+            "min": 0.19480519480519481,
+            "n": 5,
+            "stdev_population": 0.002291550069354271
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.1605349170918367,
+            "mean": 0.15958519301315569,
+            "min": 0.1568561308821049,
+            "n": 5,
+            "stdev_population": 0.0013853419389492434
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9996411077161839,
+            "mean": 0.9985754565004111,
+            "min": 0.9973389560043672,
+            "n": 5,
+            "stdev_population": 0.000890379524782476
+          },
+          "latency_max": {
+            "max": 19.0,
+            "mean": 12.0,
+            "min": 8.0,
+            "n": 5,
+            "stdev_population": 3.898717737923586
+          },
+          "latency_mean": {
+            "max": 6.266666666666667,
+            "mean": 4.757777777777777,
+            "min": 4.044444444444444,
+            "n": 5,
+            "stdev_population": 0.7845860747183673
+          },
+          "latency_p95": {
+            "max": 16.0,
+            "mean": 10.2,
+            "min": 8.0,
+            "n": 5,
+            "stdev_population": 2.9933259094191533
+          },
+          "peak_to_mean": {
+            "max": 5.133333333333333,
+            "mean": 5.017777777777778,
+            "min": 4.977777777777778,
+            "n": 5,
+            "stdev_population": 0.05862624870343499
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 448,
+            "downstream_mean": 0.20089285714285715,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1605349170918367,
+            "dropped": 0,
+            "jain_fairness": 0.9973389560043672,
+            "latency_max": 9.0,
+            "latency_mean": 4.277777777777778,
+            "latency_p95": 8.0,
+            "peak_to_mean": 4.977777777777778,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 462,
+            "downstream_mean": 0.19480519480519481,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1568561308821049,
+            "dropped": 0,
+            "jain_fairness": 0.9992010428493335,
+            "latency_max": 19.0,
+            "latency_mean": 6.266666666666667,
+            "latency_p95": 16.0,
+            "peak_to_mean": 5.133333333333333,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 448,
+            "downstream_mean": 0.20089285714285715,
+            "downstream_peak": 1,
+            "downstream_variance": 0.1605349170918367,
+            "dropped": 0,
+            "jain_fairness": 0.9996411077161839,
+            "latency_max": 8.0,
+            "latency_mean": 4.044444444444444,
+            "latency_p95": 8.0,
+            "peak_to_mean": 4.977777777777778,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 450,
+            "downstream_mean": 0.2,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16000000000000003,
+            "dropped": 0,
+            "jain_fairness": 0.9989823518384615,
+            "latency_max": 11.0,
+            "latency_mean": 4.677777777777778,
+            "latency_p95": 9.0,
+            "peak_to_mean": 5.0,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 450,
+            "downstream_mean": 0.2,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16000000000000003,
+            "dropped": 0,
+            "jain_fairness": 0.997713824093709,
+            "latency_max": 13.0,
+            "latency_mean": 4.522222222222222,
+            "latency_p95": 10.0,
+            "peak_to_mean": 5.0,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      },
+      "token_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 90.0,
+            "mean": 90.0,
+            "min": 90.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.20179372197309417,
+            "mean": 0.20179372197309417,
+            "min": 0.20179372197309417,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.16107301574533972,
+            "mean": 0.16107301574533972,
+            "min": 0.16107301574533972,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 1.0,
+            "mean": 0.9998698763825635,
+            "min": 0.9993493819128174,
+            "n": 5,
+            "stdev_population": 0.00026024723487303445
+          },
+          "latency_max": {
+            "max": 3.0,
+            "mean": 0.6,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 1.2
+          },
+          "latency_mean": {
+            "max": 0.06666666666666667,
+            "mean": 0.013333333333333332,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.026666666666666665
+          },
+          "latency_p95": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 4.955555555555556,
+            "mean": 4.955555555555556,
+            "min": 4.955555555555556,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 446,
+            "downstream_mean": 0.20179372197309417,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16107301574533972,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 4.955555555555556,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 446,
+            "downstream_mean": 0.20179372197309417,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16107301574533972,
+            "dropped": 0,
+            "jain_fairness": 0.9993493819128174,
+            "latency_max": 3.0,
+            "latency_mean": 0.06666666666666667,
+            "latency_p95": 0.0,
+            "peak_to_mean": 4.955555555555556,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 446,
+            "downstream_mean": 0.20179372197309417,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16107301574533972,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 4.955555555555556,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 446,
+            "downstream_mean": 0.20179372197309417,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16107301574533972,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 4.955555555555556,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 90,
+            "cycles": 0,
+            "departures_ticks": 446,
+            "downstream_mean": 0.20179372197309417,
+            "downstream_peak": 1,
+            "downstream_variance": 0.16107301574533972,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 4.955555555555556,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      }
+    },
+    "periodic_bursts": {
+      "canal_fair": {
+        "aggregate": {
+          "completed": {
+            "max": 144.0,
+            "mean": 144.0,
+            "min": 144.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 18.0,
+            "mean": 18.0,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.41739130434782606,
+            "mean": 0.41739130434782606,
+            "min": 0.41739130434782606,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24317580340264647,
+            "mean": 0.24317580340264647,
+            "min": 0.24317580340264647,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9959157626037013,
+            "mean": 0.9959157626037014,
+            "min": 0.9959157626037013,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 44.0,
+            "mean": 44.0,
+            "min": 44.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 24.5,
+            "mean": 24.5,
+            "min": 24.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 43.0,
+            "mean": 43.0,
+            "min": 43.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.3958333333333335,
+            "mean": 2.3958333333333335,
+            "min": 2.3958333333333335,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.5,
+            "mean": 12.5,
+            "min": 12.5,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 42,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 43,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 44,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 45,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 46,
+            "water_per_boat": 12.5
+          }
+        ]
+      },
+      "canal_fifo": {
+        "aggregate": {
+          "completed": {
+            "max": 144.0,
+            "mean": 144.0,
+            "min": 144.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 18.0,
+            "mean": 18.0,
+            "min": 18.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.41739130434782606,
+            "mean": 0.41739130434782606,
+            "min": 0.41739130434782606,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24317580340264647,
+            "mean": 0.24317580340264647,
+            "min": 0.24317580340264647,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9959157626037013,
+            "mean": 0.9959157626037014,
+            "min": 0.9959157626037013,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 44.0,
+            "mean": 44.0,
+            "min": 44.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 24.5,
+            "mean": 24.5,
+            "min": 24.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 43.0,
+            "mean": 43.0,
+            "min": 43.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.3958333333333335,
+            "mean": 2.3958333333333335,
+            "min": 2.3958333333333335,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": {
+            "max": 12.5,
+            "mean": 12.5,
+            "min": 12.5,
+            "n": 5,
+            "stdev_population": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 42,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 43,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 44,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 45,
+            "water_per_boat": 12.5
+          },
+          {
+            "completed": 144,
+            "cycles": 18,
+            "departures_ticks": 345,
+            "downstream_mean": 0.41739130434782606,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24317580340264647,
+            "dropped": 0,
+            "jain_fairness": 0.9959157626037013,
+            "latency_max": 44.0,
+            "latency_mean": 24.5,
+            "latency_p95": 43.0,
+            "peak_to_mean": 2.3958333333333335,
+            "seed": 46,
+            "water_per_boat": 12.5
+          }
+        ]
+      },
+      "leaky_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 144.0,
+            "mean": 144.0,
+            "min": 144.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.41260744985673353,
+            "mean": 0.4126074498567335,
+            "min": 0.41260744985673353,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24236254217945663,
+            "mean": 0.24236254217945663,
+            "min": 0.24236254217945663,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9960707269155207,
+            "mean": 0.9960707269155208,
+            "min": 0.9960707269155207,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 48.0,
+            "mean": 48.0,
+            "min": 48.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 25.0,
+            "mean": 25.0,
+            "min": 25.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 46.0,
+            "mean": 46.0,
+            "min": 46.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 2.423611111111111,
+            "mean": 2.423611111111111,
+            "min": 2.423611111111111,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 349,
+            "downstream_mean": 0.41260744985673353,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24236254217945663,
+            "dropped": 0,
+            "jain_fairness": 0.9960707269155207,
+            "latency_max": 48.0,
+            "latency_mean": 25.0,
+            "latency_p95": 46.0,
+            "peak_to_mean": 2.423611111111111,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 349,
+            "downstream_mean": 0.41260744985673353,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24236254217945663,
+            "dropped": 0,
+            "jain_fairness": 0.9960707269155207,
+            "latency_max": 48.0,
+            "latency_mean": 25.0,
+            "latency_p95": 46.0,
+            "peak_to_mean": 2.423611111111111,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 349,
+            "downstream_mean": 0.41260744985673353,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24236254217945663,
+            "dropped": 0,
+            "jain_fairness": 0.9960707269155207,
+            "latency_max": 48.0,
+            "latency_mean": 25.0,
+            "latency_p95": 46.0,
+            "peak_to_mean": 2.423611111111111,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 349,
+            "downstream_mean": 0.41260744985673353,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24236254217945663,
+            "dropped": 0,
+            "jain_fairness": 0.9960707269155207,
+            "latency_max": 48.0,
+            "latency_mean": 25.0,
+            "latency_p95": 46.0,
+            "peak_to_mean": 2.423611111111111,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 349,
+            "downstream_mean": 0.41260744985673353,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24236254217945663,
+            "dropped": 0,
+            "jain_fairness": 0.9960707269155207,
+            "latency_max": 48.0,
+            "latency_mean": 25.0,
+            "latency_p95": 46.0,
+            "peak_to_mean": 2.423611111111111,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      },
+      "token_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 144.0,
+            "mean": 144.0,
+            "min": 144.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.43243243243243246,
+            "mean": 0.43243243243243246,
+            "min": 0.43243243243243246,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_peak": {
+            "max": 8.0,
+            "mean": 8.0,
+            "min": 8.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 1.2544436328220112,
+            "mean": 1.2544436328220112,
+            "min": 1.2544436328220112,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9917594856470162,
+            "mean": 0.9917594856470162,
+            "min": 0.9917594856470162,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_max": {
+            "max": 32.0,
+            "mean": 32.0,
+            "min": 32.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_mean": {
+            "max": 11.333333333333334,
+            "mean": 11.333333333333334,
+            "min": 11.333333333333334,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "latency_p95": {
+            "max": 30.0,
+            "mean": 30.0,
+            "min": 30.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "peak_to_mean": {
+            "max": 18.5,
+            "mean": 18.5,
+            "min": 18.5,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 333,
+            "downstream_mean": 0.43243243243243246,
+            "downstream_peak": 8,
+            "downstream_variance": 1.2544436328220112,
+            "dropped": 0,
+            "jain_fairness": 0.9917594856470162,
+            "latency_max": 32.0,
+            "latency_mean": 11.333333333333334,
+            "latency_p95": 30.0,
+            "peak_to_mean": 18.5,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 333,
+            "downstream_mean": 0.43243243243243246,
+            "downstream_peak": 8,
+            "downstream_variance": 1.2544436328220112,
+            "dropped": 0,
+            "jain_fairness": 0.9917594856470162,
+            "latency_max": 32.0,
+            "latency_mean": 11.333333333333334,
+            "latency_p95": 30.0,
+            "peak_to_mean": 18.5,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 333,
+            "downstream_mean": 0.43243243243243246,
+            "downstream_peak": 8,
+            "downstream_variance": 1.2544436328220112,
+            "dropped": 0,
+            "jain_fairness": 0.9917594856470162,
+            "latency_max": 32.0,
+            "latency_mean": 11.333333333333334,
+            "latency_p95": 30.0,
+            "peak_to_mean": 18.5,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 333,
+            "downstream_mean": 0.43243243243243246,
+            "downstream_peak": 8,
+            "downstream_variance": 1.2544436328220112,
+            "dropped": 0,
+            "jain_fairness": 0.9917594856470162,
+            "latency_max": 32.0,
+            "latency_mean": 11.333333333333334,
+            "latency_p95": 30.0,
+            "peak_to_mean": 18.5,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 144,
+            "cycles": 0,
+            "departures_ticks": 333,
+            "downstream_mean": 0.43243243243243246,
+            "downstream_peak": 8,
+            "downstream_variance": 1.2544436328220112,
+            "dropped": 0,
+            "jain_fairness": 0.9917594856470162,
+            "latency_max": 32.0,
+            "latency_mean": 11.333333333333334,
+            "latency_p95": 30.0,
+            "peak_to_mean": 18.5,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      }
+    },
+    "steady": {
+      "canal_fair": {
+        "aggregate": {
+          "completed": {
+            "max": 120.0,
+            "mean": 120.0,
+            "min": 120.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 27.0,
+            "mean": 23.4,
+            "min": 21.0,
+            "n": 5,
+            "stdev_population": 2.0591260281974
+          },
+          "downstream_mean": {
+            "max": 0.4181184668989547,
+            "mean": 0.39214081493194236,
+            "min": 0.3592814371257485,
+            "n": 5,
+            "stdev_population": 0.01961091314250835
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24329541453702241,
+            "mean": 0.2379818082821715,
+            "min": 0.23019828606260534,
+            "n": 5,
+            "stdev_population": 0.004425080315147098
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9999839659677792,
+            "mean": 0.9998839290314796,
+            "min": 0.9997449512898942,
+            "n": 5,
+            "stdev_population": 8.406212376152536e-05
+          },
+          "latency_max": {
+            "max": 40.70782136815885,
+            "mean": 26.759341621537885,
+            "min": 19.61787473679624,
+            "n": 5,
+            "stdev_population": 7.348083341229592
+          },
+          "latency_mean": {
+            "max": 21.526509508861103,
+            "mean": 15.80868791101594,
+            "min": 13.343368878493255,
+            "n": 5,
+            "stdev_population": 2.9168979388256977
+          },
+          "latency_p95": {
+            "max": 33.48181045559312,
+            "mean": 22.615042555192936,
+            "min": 17.771415813798768,
+            "n": 5,
+            "stdev_population": 5.631058964430005
+          },
+          "peak_to_mean": {
+            "max": 2.783333333333333,
+            "mean": 2.5566666666666666,
+            "min": 2.3916666666666666,
+            "n": 5,
+            "stdev_population": 0.13138154783344233
+          },
+          "water_per_boat": {
+            "max": 22.5,
+            "mean": 19.5,
+            "min": 17.5,
+            "n": 5,
+            "stdev_population": 1.7159383568311668
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 120,
+            "cycles": 24,
+            "departures_ticks": 312,
+            "downstream_mean": 0.38461538461538464,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2366863905325444,
+            "dropped": 0,
+            "jain_fairness": 0.9999529051800463,
+            "latency_max": 26.714071398797756,
+            "latency_mean": 14.538998090629883,
+            "latency_p95": 22.400820509345337,
+            "peak_to_mean": 2.5999999999999996,
+            "seed": 42,
+            "water_per_boat": 20.0
+          },
+          {
+            "completed": 120,
+            "cycles": 27,
+            "departures_ticks": 334,
+            "downstream_mean": 0.3592814371257485,
+            "downstream_peak": 1,
+            "downstream_variance": 0.23019828606260534,
+            "dropped": 0,
+            "jain_fairness": 0.9997449512898942,
+            "latency_max": 19.61787473679624,
+            "latency_mean": 13.343368878493255,
+            "latency_p95": 17.771415813798768,
+            "peak_to_mean": 2.783333333333333,
+            "seed": 43,
+            "water_per_boat": 22.5
+          },
+          {
+            "completed": 120,
+            "cycles": 21,
+            "departures_ticks": 287,
+            "downstream_mean": 0.4181184668989547,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24329541453702241,
+            "dropped": 0,
+            "jain_fairness": 0.9998889267536901,
+            "latency_max": 24.25834992114332,
+            "latency_mean": 15.127362769833724,
+            "latency_p95": 19.909453530349083,
+            "peak_to_mean": 2.3916666666666666,
+            "seed": 44,
+            "water_per_boat": 17.5
+          },
+          {
+            "completed": 120,
+            "cycles": 23,
+            "departures_ticks": 302,
+            "downstream_mean": 0.3973509933774834,
+            "downstream_peak": 1,
+            "downstream_variance": 0.23946318143941053,
+            "dropped": 0,
+            "jain_fairness": 0.9999839659677792,
+            "latency_max": 22.498590682793278,
+            "latency_mean": 14.507200307261732,
+            "latency_p95": 19.51171246687838,
+            "peak_to_mean": 2.5166666666666666,
+            "seed": 45,
+            "water_per_boat": 19.166666666666668
+          },
+          {
+            "completed": 120,
+            "cycles": 22,
+            "departures_ticks": 299,
+            "downstream_mean": 0.4013377926421405,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24026576883927478,
+            "dropped": 0,
+            "jain_fairness": 0.9998488959659885,
+            "latency_max": 40.70782136815885,
+            "latency_mean": 21.526509508861103,
+            "latency_p95": 33.48181045559312,
+            "peak_to_mean": 2.4916666666666667,
+            "seed": 46,
+            "water_per_boat": 18.333333333333332
+          }
+        ]
+      },
+      "canal_fifo": {
+        "aggregate": {
+          "completed": {
+            "max": 120.0,
+            "mean": 120.0,
+            "min": 120.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 27.0,
+            "mean": 23.4,
+            "min": 21.0,
+            "n": 5,
+            "stdev_population": 2.0591260281974
+          },
+          "downstream_mean": {
+            "max": 0.4181184668989547,
+            "mean": 0.39214081493194236,
+            "min": 0.3592814371257485,
+            "n": 5,
+            "stdev_population": 0.01961091314250835
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24329541453702241,
+            "mean": 0.2379818082821715,
+            "min": 0.23019828606260534,
+            "n": 5,
+            "stdev_population": 0.004425080315147098
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9999839659677792,
+            "mean": 0.9998839290314796,
+            "min": 0.9997449512898942,
+            "n": 5,
+            "stdev_population": 8.406212376152536e-05
+          },
+          "latency_max": {
+            "max": 40.70782136815885,
+            "mean": 26.759341621537885,
+            "min": 19.61787473679624,
+            "n": 5,
+            "stdev_population": 7.348083341229592
+          },
+          "latency_mean": {
+            "max": 21.526509508861103,
+            "mean": 15.80868791101594,
+            "min": 13.343368878493255,
+            "n": 5,
+            "stdev_population": 2.9168979388256977
+          },
+          "latency_p95": {
+            "max": 33.48181045559312,
+            "mean": 22.615042555192936,
+            "min": 17.771415813798768,
+            "n": 5,
+            "stdev_population": 5.631058964430005
+          },
+          "peak_to_mean": {
+            "max": 2.783333333333333,
+            "mean": 2.5566666666666666,
+            "min": 2.3916666666666666,
+            "n": 5,
+            "stdev_population": 0.13138154783344233
+          },
+          "water_per_boat": {
+            "max": 22.5,
+            "mean": 19.5,
+            "min": 17.5,
+            "n": 5,
+            "stdev_population": 1.7159383568311668
+          }
+        },
+        "per_seed": [
+          {
+            "completed": 120,
+            "cycles": 24,
+            "departures_ticks": 312,
+            "downstream_mean": 0.38461538461538464,
+            "downstream_peak": 1,
+            "downstream_variance": 0.2366863905325444,
+            "dropped": 0,
+            "jain_fairness": 0.9999529051800463,
+            "latency_max": 26.714071398797756,
+            "latency_mean": 14.538998090629883,
+            "latency_p95": 22.400820509345337,
+            "peak_to_mean": 2.5999999999999996,
+            "seed": 42,
+            "water_per_boat": 20.0
+          },
+          {
+            "completed": 120,
+            "cycles": 27,
+            "departures_ticks": 334,
+            "downstream_mean": 0.3592814371257485,
+            "downstream_peak": 1,
+            "downstream_variance": 0.23019828606260534,
+            "dropped": 0,
+            "jain_fairness": 0.9997449512898942,
+            "latency_max": 19.61787473679624,
+            "latency_mean": 13.343368878493255,
+            "latency_p95": 17.771415813798768,
+            "peak_to_mean": 2.783333333333333,
+            "seed": 43,
+            "water_per_boat": 22.5
+          },
+          {
+            "completed": 120,
+            "cycles": 21,
+            "departures_ticks": 287,
+            "downstream_mean": 0.4181184668989547,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24329541453702241,
+            "dropped": 0,
+            "jain_fairness": 0.9998889267536901,
+            "latency_max": 24.25834992114332,
+            "latency_mean": 15.127362769833724,
+            "latency_p95": 19.909453530349083,
+            "peak_to_mean": 2.3916666666666666,
+            "seed": 44,
+            "water_per_boat": 17.5
+          },
+          {
+            "completed": 120,
+            "cycles": 23,
+            "departures_ticks": 302,
+            "downstream_mean": 0.3973509933774834,
+            "downstream_peak": 1,
+            "downstream_variance": 0.23946318143941053,
+            "dropped": 0,
+            "jain_fairness": 0.9999839659677792,
+            "latency_max": 22.498590682793278,
+            "latency_mean": 14.507200307261732,
+            "latency_p95": 19.51171246687838,
+            "peak_to_mean": 2.5166666666666666,
+            "seed": 45,
+            "water_per_boat": 19.166666666666668
+          },
+          {
+            "completed": 120,
+            "cycles": 22,
+            "departures_ticks": 299,
+            "downstream_mean": 0.4013377926421405,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24026576883927478,
+            "dropped": 0,
+            "jain_fairness": 0.9998488959659885,
+            "latency_max": 40.70782136815885,
+            "latency_mean": 21.526509508861103,
+            "latency_p95": 33.48181045559312,
+            "peak_to_mean": 2.4916666666666667,
+            "seed": 46,
+            "water_per_boat": 18.333333333333332
+          }
+        ]
+      },
+      "leaky_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 120.0,
+            "mean": 120.0,
+            "min": 120.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.43795620437956206,
+            "mean": 0.4059948200770084,
+            "min": 0.36585365853658536,
+            "n": 5,
+            "stdev_population": 0.02353827269428081
+          },
+          "downstream_peak": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_variance": {
+            "max": 0.24615056742500932,
+            "mean": 0.24060897586621563,
+            "min": 0.23200475907198095,
+            "n": 5,
+            "stdev_population": 0.0047304019662723325
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 0.9999593164609333,
+            "mean": 0.99941613085727,
+            "min": 0.9985812032624989,
+            "n": 5,
+            "stdev_population": 0.0004830168667638684
+          },
+          "latency_max": {
+            "max": 28.17091009306384,
+            "mean": 16.752323670348513,
+            "min": 12.176356741169798,
+            "n": 5,
+            "stdev_population": 5.887191025564865
+          },
+          "latency_mean": {
+            "max": 12.5829515727268,
+            "mean": 6.43492287832534,
+            "min": 3.7425577661588094,
+            "n": 5,
+            "stdev_population": 3.1441093397858957
+          },
+          "latency_p95": {
+            "max": 23.611533298044435,
+            "mean": 13.295469140048601,
+            "min": 7.715994153909591,
+            "n": 5,
+            "stdev_population": 5.3949142266707915
+          },
+          "peak_to_mean": {
+            "max": 2.7333333333333334,
+            "mean": 2.4716666666666667,
+            "min": 2.283333333333333,
+            "n": 5,
+            "stdev_population": 0.1482865094635682
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 300,
+            "downstream_mean": 0.4,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24,
+            "dropped": 0,
+            "jain_fairness": 0.9985812032624989,
+            "latency_max": 16.252261313961824,
+            "latency_mean": 5.784639240860111,
+            "latency_p95": 12.214813066644055,
+            "peak_to_mean": 2.5,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 328,
+            "downstream_mean": 0.36585365853658536,
+            "downstream_peak": 1,
+            "downstream_variance": 0.23200475907198095,
+            "dropped": 0,
+            "jain_fairness": 0.9992015096000919,
+            "latency_max": 12.176356741169798,
+            "latency_mean": 3.7425577661588094,
+            "latency_p95": 7.715994153909591,
+            "peak_to_mean": 2.7333333333333334,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 274,
+            "downstream_mean": 0.43795620437956206,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24615056742500932,
+            "dropped": 0,
+            "jain_fairness": 0.9996619767566904,
+            "latency_max": 12.684545311416429,
+            "latency_mean": 5.137313474639573,
+            "latency_p95": 11.219474594749698,
+            "peak_to_mean": 2.283333333333333,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 290,
+            "downstream_mean": 0.41379310344827586,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24256837098692036,
+            "dropped": 0,
+            "jain_fairness": 0.9996766482061358,
+            "latency_max": 14.47754489213068,
+            "latency_mean": 4.927152337241405,
+            "latency_p95": 11.71553058689522,
+            "peak_to_mean": 2.4166666666666665,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 291,
+            "downstream_mean": 0.41237113402061853,
+            "downstream_peak": 1,
+            "downstream_variance": 0.24232118184716758,
+            "dropped": 0,
+            "jain_fairness": 0.9999593164609333,
+            "latency_max": 28.17091009306384,
+            "latency_mean": 12.5829515727268,
+            "latency_p95": 23.611533298044435,
+            "peak_to_mean": 2.4250000000000003,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      },
+      "token_bucket": {
+        "aggregate": {
+          "completed": {
+            "max": 120.0,
+            "mean": 120.0,
+            "min": 120.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "cycles": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "downstream_mean": {
+            "max": 0.44776119402985076,
+            "mean": 0.4117779910595334,
+            "min": 0.37383177570093457,
+            "n": 5,
+            "stdev_population": 0.023711163731162613
+          },
+          "downstream_peak": {
+            "max": 4.0,
+            "mean": 3.0,
+            "min": 2.0,
+            "n": 5,
+            "stdev_population": 0.6324555320336759
+          },
+          "downstream_variance": {
+            "max": 0.5010024504343953,
+            "mean": 0.39855470220115624,
+            "min": 0.33969899785682645,
+            "n": 5,
+            "stdev_population": 0.05771628927993808
+          },
+          "dropped": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.0
+          },
+          "jain_fairness": {
+            "max": 1.0,
+            "mean": 0.9999124718706097,
+            "min": 0.9995711605345354,
+            "n": 5,
+            "stdev_population": 0.00017068970722494928
+          },
+          "latency_max": {
+            "max": 12.170910093063839,
+            "mean": 2.4846342814051328,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 4.844123258181958
+          },
+          "latency_mean": {
+            "max": 1.9766821583123573,
+            "mean": 0.39575686718574116,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 0.7904630648572731
+          },
+          "latency_p95": {
+            "max": 7.611533298044435,
+            "mean": 1.522306659608887,
+            "min": 0.0,
+            "n": 5,
+            "stdev_population": 3.044613319217774
+          },
+          "peak_to_mean": {
+            "max": 8.933333333333334,
+            "mean": 7.275,
+            "min": 4.816666666666667,
+            "n": 5,
+            "stdev_population": 1.369468672312165
+          },
+          "water_per_boat": null
+        },
+        "per_seed": [
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 296,
+            "downstream_mean": 0.40540540540540543,
+            "downstream_peak": 3,
+            "downstream_variance": 0.38294375456537616,
+            "dropped": 0,
+            "jain_fairness": 0.9999911988185132,
+            "latency_max": 0.2522613139618244,
+            "latency_mean": 0.0021021776163485367,
+            "latency_p95": 0.0,
+            "peak_to_mean": 7.3999999999999995,
+            "seed": 42,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 321,
+            "downstream_mean": 0.37383177570093457,
+            "downstream_peak": 3,
+            "downstream_variance": 0.35246164148251663,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 8.025,
+            "seed": 43,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 268,
+            "downstream_mean": 0.44776119402985076,
+            "downstream_peak": 4,
+            "downstream_variance": 0.5010024504343953,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 8.933333333333334,
+            "seed": 44,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 288,
+            "downstream_mean": 0.4166666666666667,
+            "downstream_peak": 3,
+            "downstream_variance": 0.4166666666666667,
+            "dropped": 0,
+            "jain_fairness": 1.0,
+            "latency_max": 0.0,
+            "latency_mean": 0.0,
+            "latency_p95": 0.0,
+            "peak_to_mean": 7.199999999999999,
+            "seed": 45,
+            "water_per_boat": null
+          },
+          {
+            "completed": 120,
+            "cycles": 0,
+            "departures_ticks": 289,
+            "downstream_mean": 0.41522491349480967,
+            "downstream_peak": 2,
+            "downstream_variance": 0.33969899785682645,
+            "dropped": 0,
+            "jain_fairness": 0.9995711605345354,
+            "latency_max": 12.170910093063839,
+            "latency_mean": 1.9766821583123573,
+            "latency_p95": 7.611533298044435,
+            "peak_to_mean": 4.816666666666667,
+            "seed": 46,
+            "water_per_boat": null
+          }
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    "burst",
+    "hog",
+    "mixed_sizes",
+    "periodic_bursts",
+    "steady"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "simulation": true
+}

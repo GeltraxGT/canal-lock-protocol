@@ -111,8 +111,9 @@ One chamber repeats a four-phase cycle:
 2. **Fill** (`fill_ticks`). Gates closed. The chamber level changes to the
    downstream level. Nobody boards or leaves. This is pure latency, paid
    by every boat in the chamber, and it is what the water buys.
-3. **Unload** (`gate_ticks`). Downstream gates open and the batch departs
-   downstream (release profile below).
+3. **Unload** (`gate_ticks`) then **metered exit**: downstream gates open
+   and boats leave single file, one chamber slot per tick (a size-s boat
+   occupies the exit s ticks, departing when it clears).
 4. **Reset / empty** (`empty_ticks`). The empty chamber returns to the
    upstream level so the next batch can load. No boats are involved; this
    phase is the lock's refractory period and is why mean throughput is
@@ -121,19 +122,20 @@ One chamber repeats a four-phase cycle:
 With the reference configuration one cycle takes
 
 ```
-cycle_ticks = gate + fill + gate + empty = 1 + 3 + 1 + 3 = 8 ticks
+cycle_ticks = gate + fill + gate + chamber_capacity + empty
+            = 1 + 3 + 1 + 8 + 3 = 16 ticks   (full chamber)
 ```
 
 and the maximum sustained downstream rate of one chamber is
 
 ```
-mean_rate = chamber_capacity / cycle_ticks = 8 / 8 = 1 slot per tick
+mean_rate = chamber_capacity / cycle_ticks = 8 / 16 = 0.5 slots per tick
 ```
 
 multiplied by the number of parallel chambers. This mean rate is the
 anchor for every fair comparison in §7.
 
-### 3.1 Downstream release profile (MUST be declared)
+### 3.1 Downstream release profile (declared: metered)
 
 How the batch leaves during unload decides the downstream smoothness story,
 so an implementation MUST declare its profile explicitly:
@@ -149,7 +151,10 @@ so an implementation MUST declare its profile explicitly:
   Smoothness bought by lengthening the cycle is not free; it is a lower
   mean rate wearing a costume.
 
-Either profile is defensible. An undeclared profile is not, because
+**The reference implementation declares metered release** (one slot per
+tick, metering included in `cycle_ticks` above; partial loads exit sooner
+but pay full overhead and water). Either profile is defensible in general.
+An undeclared profile is not, because
 "canal locks smooth bursts" is true relative to an unbounded upstream
 spike under both profiles, true relative to a token bucket only under
 metering, and false relative to a leaky bucket under batch release. The
@@ -216,7 +221,7 @@ Fill the chamber in arrival order. Simple, predictable, and — under a
 flooding tenant — a mechanism for that tenant to occupy every chamber
 while trickle tenants wait behind a queue they did not create.
 
-One sub-choice MUST be documented: when the next boat in line does not fit
+Declared sub-choice: **skip-fit** — when the next boat in line does not fit
 in the chamber's remaining slots, does the keeper **skip** it and board
 smaller boats behind it (better packing, possible starvation of large
 boats), or **stop** at the head of the line (strict order, wasted slots,
@@ -254,7 +259,8 @@ Fairness is reported as Jain's fairness index over tenants:
 J = (sum x_i)^2 / (n * sum x_i^2)        J in [1/n, 1], 1 = perfectly equal
 ```
 
-The implementation MUST declare what `x_i` is — per-tenant mean latency
+Declared basis: `x_i = 1 + per-tenant mean latency` (equal latency burden
+→ 1.0). In general an implementation MUST declare what `x_i` is — per-tenant mean latency
 (lower is better, equality means equal suffering) or per-tenant throughput
 (higher is better, equality means equal service) — because the two can
 rank policies differently, especially when tenants offer unequal load.
@@ -263,10 +269,11 @@ is not obviously "fair"; equal latency is not obviously fair either. The
 index measures equality of the declared quantity, nothing more.
 
 The `hog` scenario (one tenant floods, others trickle) exists to make this
-concrete: FIFO's Jain index and the trickle tenants' latency under flood
-are the numbers to watch, and whether `canal_fair` actually beats FIFO on
-them is a measured result, not a design intention. If it does not, the
-benchmark says so.
+concrete, and the measured result is subtle: `canal_fair` cuts trickle
+latency roughly tenfold (seed 42: ~165 → ~15 ticks) while the Jain index
+*falls* (0.980 → 0.488), because under unequal demand equal latency is not
+the goal — fair deliberately gives trickle tenants lower latency than the
+flooding tenant. Read Jain alongside per-tenant latency, never alone.
 
 ## 7. Equivalence with token and leaky buckets
 
